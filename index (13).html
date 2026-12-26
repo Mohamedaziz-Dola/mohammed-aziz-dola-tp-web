@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Application To-Do List avec sauvegarde localStorage, filtres et édition de tâches.">
+    <title>To-Do List — Mohamed Aziz Dola</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div>
+                <h1>Ma To-Do List</h1>
+                <p>Organisez vos tâches quotidiennes — sauvegardées automatiquement</p>
+            </div>
+            <a class="back-link" href="../index.html">&larr; Accueil TP</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="todo-card" aria-labelledby="todo-title">
+            <h2 id="todo-title" class="visually-hidden">Gestionnaire de tâches</h2>
+
+            <form class="todo-form" id="todo-form" novalidate>
+                <label for="todo-input" class="visually-hidden">Nouvelle tâche</label>
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="Ajouter une nouvelle tâche..."
+                    autocomplete="off"
+                    maxlength="120"
+                >
+                <button type="submit" class="btn-add">Ajouter</button>
+            </form>
+            <p class="feedback" id="feedback" role="alert"></p>
+
+            <div class="toolbar">
+                <p class="counter" id="task-counter">0 tâche restante</p>
+                <div class="filters" role="group" aria-label="Filtrer les tâches">
+                    <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+                    <button type="button" class="filter-btn" data-filter="active">Actives</button>
+                    <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+                </div>
+            </div>
+
+            <ul class="todo-list" id="todo-list"></ul>
+            <p class="empty-state" id="empty-state">Aucune tâche à afficher pour le moment.</p>
+
+            <div class="card-footer">
+                <button type="button" class="btn-clear" id="clear-completed">
+                    Supprimer les tâches terminées
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Mohamed Aziz Dola — TP Programmation Web (ESEN La Manouba)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

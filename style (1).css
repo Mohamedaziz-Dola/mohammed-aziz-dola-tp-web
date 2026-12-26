@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Feuille de style — Page d'accueil du dépôt TP Programmation Web
+   ========================================================================== */
+
+:root {
+    --bg: #f4f7fb;
+    --surface: #ffffff;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: min(1080px, 92%);
+    margin: 0 auto;
+}
+
+.site-header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #ffffff;
+    padding: 3.5rem 0 3rem;
+    text-align: center;
+}
+
+.eyebrow {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.88;
+    margin-bottom: 0.6rem;
+}
+
+.site-header h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+main {
+    flex: 1;
+    padding: 3rem 0;
+}
+
+.projects-section h2 {
+    font-size: 1.7rem;
+    margin-bottom: 0.6rem;
+}
+
+.intro {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 65ch;
+}
+
+.project-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+}
+
+.project-number {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background-color: #dbeafe;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
+.project-card h3 {
+    font-size: 1.25rem;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+    flex: 1;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.65rem 1.15rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 8px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    background-color: var(--primary-dark);
+}
+
+.site-footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 1.4rem 0;
+    font-size: 0.92rem;
+}
+
+@media (max-width: 600px) {
+    .site-header {
+        padding: 2.5rem 0 2rem;
+    }
+
+    main {
+        padding: 2rem 0;
+    }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jeu Pierre-Feuille-Ciseaux contre l'ordinateur en 5 points gagnants avec historique des manches.">
+    <title>Pierre-Feuille-Ciseaux — Mohamed Aziz Dola</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div>
+                <h1>Pierre — Feuille — Ciseaux</h1>
+                <p>Affrontez l'ordinateur — Premier arrivé à 5 points gagne la partie !</p>
+            </div>
+            <a class="back-link" href="../index.html">&larr; Accueil TP</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="game-card" aria-labelledby="scoreboard-title">
+            <h2 id="scoreboard-title" class="visually-hidden">Tableau des scores</h2>
+
+            <div class="scoreboard">
+                <div class="score-box">
+                    <span class="score-label">Vous</span>
+                    <span class="score-number" id="player-score">0</span>
+                </div>
+                <div class="vs-badge">VS</div>
+                <div class="score-box">
+                    <span class="score-label">Ordinateur</span>
+                    <span class="score-number" id="computer-score">0</span>
+                </div>
+            </div>
+
+            <div class="arena" aria-live="polite">
+                <div class="choice-display">
+                    <span class="choice-label">Votre choix</span>
+                    <span class="choice-icon" id="player-choice-display">?</span>
+                </div>
+                <div class="round-status">
+                    <p class="result-banner" id="result-banner">Choisissez un coup pour commencer</p>
+                    <p class="round-detail" id="round-detail">Objectif : 5 points</p>
+                </div>
+                <div class="choice-display">
+                    <span class="choice-label">Ordinateur</span>
+                    <span class="choice-icon" id="computer-choice-display">?</span>
+                </div>
+            </div>
+
+            <div class="controls" role="group" aria-label="Choisir votre coup">
+                <button type="button" class="choice-btn" data-choice="pierre">
+                    <span class="btn-emoji" aria-hidden="true">&#9994;</span>
+                    <span>Pierre</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="feuille">
+                    <span class="btn-emoji" aria-hidden="true">&#9995;</span>
+                    <span>Feuille</span>
+                </button>
+                <button type="button" class="choice-btn" data-choice="ciseaux">
+                    <span class="btn-emoji" aria-hidden="true">&#9996;</span>
+                    <span>Ciseaux</span>
+                </button>
+            </div>
+
+            <div class="reset-row">
+                <button type="button" class="reset-btn" id="reset-btn">Rejouer / Réinitialiser</button>
+            </div>
+        </section>
+
+        <section class="history-card" aria-labelledby="history-title">
+            <h2 id="history-title">Historique des manches</h2>
+            <ol class="history-list" id="history-list"></ol>
+            <p class="history-empty" id="history-empty">Aucune manche jouée pour le moment.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Mohamed Aziz Dola — TP Programmation Web (ESEN La Manouba)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

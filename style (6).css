@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Projet 5 : Jeu Pierre-Feuille-Ciseaux
+   ========================================================================== */
+
+:root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --primary: #be123c;
+    --primary-dark: #881337;
+    --win: #15803d;
+    --lose: #dc2626;
+    --draw: #d97706;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.container {
+    width: min(820px, 92%);
+    margin: 0 auto;
+}
+
+.app-header {
+    background: linear-gradient(135deg, #881337, #be123c);
+    color: #ffffff;
+    padding: 2rem 0;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.app-header h1 {
+    font-size: 1.9rem;
+}
+
+.app-header p {
+    opacity: 0.92;
+    font-size: 0.95rem;
+}
+
+.back-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 8px;
+}
+
+.back-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+main {
+    flex: 1;
+    padding: 2.5rem 0;
+    display: grid;
+    gap: 1.6rem;
+}
+
+.game-card,
+.history-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: var(--shadow);
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 1.8rem;
+}
+
+.score-box {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.8rem;
+    text-align: center;
+    min-width: 130px;
+}
+
+.score-label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.score-number {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.vs-badge {
+    font-weight: 800;
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+.arena {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 1.4rem;
+    background-color: #f8fafc;
+    border-radius: 14px;
+    margin-bottom: 1.8rem;
+}
+
+.choice-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+}
+
+.choice-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    border: 2px solid var(--border);
+    font-size: 2rem;
+}
+
+.choice-icon.pop {
+    animation: pop-in 0.35s ease;
+}
+
+@keyframes pop-in {
+    0% { transform: scale(0.75); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+
+.result-banner {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.result-banner.win { color: var(--win); }
+.result-banner.lose { color: var(--lose); }
+.result-banner.draw { color: var(--draw); }
+
+.round-detail {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.choice-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.1rem;
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    background-color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    background-color: #fff1f2;
+}
+
+.choice-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-emoji {
+    font-size: 2.1rem;
+}
+
+.reset-row {
+    text-align: center;
+}
+
+.reset-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--primary-dark);
+}
+
+.history-card h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.history-list {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.history-list li {
+    font-size: 0.94rem;
+    color: var(--text);
+}
+
+.history-empty {
+    color: var(--muted);
+    font-size: 0.94rem;
+}
+
+.history-empty.hidden {
+    display: none;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 1.2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+    .arena {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .scoreboard {
+        gap: 1rem;
+    }
+}

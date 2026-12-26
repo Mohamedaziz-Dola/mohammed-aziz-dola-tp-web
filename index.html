@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convertisseur d'unités (longueur, masse, température) et de devises (TND, EUR, USD, GBP, CAD).">
+    <title>Convertisseur d'unités &amp; devises — Mohamed Aziz Dola</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <div>
+                <h1>Convertisseur d'unités &amp; devises</h1>
+                <p>Longueur, masse, température et devises en temps réel</p>
+            </div>
+            <a class="back-link" href="../index.html">&larr; Accueil TP</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="converter-card" aria-labelledby="converter-heading">
+            <h2 id="converter-heading" class="visually-hidden">Outil de conversion</h2>
+
+            <div class="category-tabs" role="tablist" aria-label="Catégories de conversion">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="length">Longueur</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="mass">Masse</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="temperature">Température</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="currency">Devises</button>
+            </div>
+
+            <form class="converter-form" id="converter-form" novalidate>
+                <div class="form-group">
+                    <label for="amount-input">Valeur à convertir</label>
+                    <input
+                        type="text"
+                        id="amount-input"
+                        inputmode="decimal"
+                        placeholder="Ex : 100"
+                        value="1"
+                    >
+                    <p class="error-msg" id="error-msg" role="alert"></p>
+                </div>
+
+                <div class="units-row">
+                    <div class="form-group">
+                        <label for="from-unit">Unité de départ</label>
+                        <select id="from-unit"></select>
+                    </div>
+
+                    <button type="button" class="swap-btn" id="swap-btn" aria-label="Inverser les deux unités" title="Inverser les unités">
+                        &#8644;
+                    </button>
+
+                    <div class="form-group">
+                        <label for="to-unit">Unité d'arrivée</label>
+                        <select id="to-unit"></select>
+                    </div>
+                </div>
+            </form>
+
+            <section class="result-box" aria-live="polite">
+                <p class="result-label">Résultat</p>
+                <p class="result-value" id="result-value">—</p>
+                <p class="result-note" id="result-note"></p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Mohamed Aziz Dola — TP Programmation Web (ESEN La Manouba)</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
